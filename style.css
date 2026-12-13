@@ -1,0 +1,196 @@
+:root {
+    --bg: #0d1115;
+    --panel: #141a20;
+    --raised: #1b232b;
+    --line: #222c35;
+    --text: #e6ecf1;
+    --muted: #8795a3;
+    --accent: #56b4d3;
+    --font-text: var(--font-data);
+    --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-text);
+    line-height: 1.5;
+}
+
+a { color: var(--accent); }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* header */
+.top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem clamp(1rem, 4vw, 2.5rem);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand { margin: 0; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
+
+/* layout */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem clamp(1rem, 4vw, 2rem) 2rem;
+}
+
+.status { margin: 0 0 1rem; color: var(--muted); }
+
+/* summary */
+.summary { margin-bottom: 1.75rem; }
+
+.place { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
+.place h2 { margin: 0; font-size: 1.1rem; font-weight: 600; }
+.place p { margin: 0; color: var(--muted); }
+
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 1rem 0 0; }
+.stats dt { color: var(--muted); font-size: 0.85rem; }
+.stats dd { margin: 0; font-size: 1.5rem; font-weight: 600; }
+
+.written {
+    max-width: 34em;
+    margin: 1.25rem 0 0;
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+/* tabs */
+.tabs { display: flex; gap: 1.5rem; border-bottom: 1px solid var(--line); }
+
+.tabs button {
+    padding: 0.6rem 0;
+    margin-bottom: -1px;
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tabs button:hover { color: var(--text); }
+.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+
+/* day toggle */
+.days { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+
+.days button {
+    flex: 1 1 5.5rem;
+    padding: 0.6rem 0.4rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.days button:hover { background: var(--raised); }
+.days button[aria-pressed="true"] { border-color: var(--accent); background: var(--raised); }
+.days .name { display: block; font-weight: 600; }
+.days .hi { display: block; color: var(--muted); font-size: 0.9rem; }
+
+footer { padding: 1rem; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); }
+
+@media (max-width: 640px) {
+    .stats { gap: 0.75rem 1.5rem; }
+    .tabs { gap: 1.1rem; }
+}
+
+/* map */
+.mapWrap {
+    position: relative;
+    height: clamp(420px, 68vh, 680px);
+    margin-top: 1rem;
+    overflow: hidden;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+
+#map { position: absolute; inset: 0; z-index: 0; background: var(--panel); font-family: inherit; }
+#overlay { position: absolute; top: 0; left: 0; z-index: 1; pointer-events: none; }
+
+.legend {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    z-index: 2;
+    width: 13rem;
+    padding: 0.5rem 1rem 0.4rem;
+    background: rgba(13, 17, 21, 0.85);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 0.75rem;
+}
+.legendTitle { margin-bottom: 0.35rem; color: var(--muted); }
+.legendBar { height: 8px; border-radius: 4px; }
+.legendTicks { position: relative; height: 1.1rem; margin-top: 0.2rem; }
+.legendTicks span { position: absolute; transform: translateX(-50%); }
+
+.locate {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    padding: 0.45rem 0.8rem;
+    background: rgba(13, 17, 21, 0.85);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* readouts: monospaced figures line up, and don't shift width as values change */
+.stats dd,
+.place h2,
+.place p,
+.days button,
+.legend {
+    font-family: var(--font-data);
+    font-variant-numeric: tabular-nums;
+}
+
+/* favorites */
+.favorites { margin-bottom: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.favorites summary { padding: 0.75rem 1rem; cursor: pointer; font-weight: 600; }
+.favList { margin: 0; padding: 0 0.5rem; list-style: none; }
+.favList li { display: flex; align-items: center; gap: 0.5rem; }
+.favEmpty { padding: 0.5rem; color: var(--muted); }
+.favGo { flex: 1; padding: 0.55rem 0.5rem; background: none; border: 0; border-radius: 8px; text-align: left; cursor: pointer; }
+.favGo:hover { background: var(--raised); }
+.favDel { padding: 0.3rem 0.6rem; background: none; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); cursor: pointer; }
+.favDel:hover { color: var(--text); border-color: var(--muted); }
+.favForm { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 1rem 1rem; }
+.favForm input { flex: 1 1 12rem; padding: 0.55rem 0.8rem; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.favForm input::placeholder { color: var(--muted); }
+.favForm button { padding: 0.55rem 0.9rem; background: var(--raised); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.favForm button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.locate:hover { background: var(--raised); }
+
+.legend i { display: block; width: 120px; height: 8px; border-radius: 4px; }
+
+.leaflet-control-attribution { background: rgba(13, 17, 21, 0.85) !important; color: var(--muted) !important; }
+.leaflet-control-attribution a { color: var(--muted) !important; }
+
+.gotoSearch { display: block; width: calc(100% - 2rem); margin: 0 1rem 0.5rem; padding: 0.55rem 0.8rem; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.gotoSearch::placeholder { color: var(--muted); }
+.gotoList { max-height: 16rem; overflow-y: auto; margin-bottom: 0.5rem; }
+.spotRegion { margin-left: 0.6rem; color: var(--muted); font-size: 0.85em; }

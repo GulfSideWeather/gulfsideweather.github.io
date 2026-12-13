@@ -3,9 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blue Horizon</title>
+    <title>GulfSide Weather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
-<body style="background:#0b0d10;color:white;font-family:sans-serif;">
-    <h1>Blue Horizon</h1>
+<body>
+    <header class="top">
+        <h1 class="brand">GulfSide Weather</h1>
+    </header>
+
+    <main>
+        <p id="status" class="status" role="status">Click on a Location in the Map</p>
+
+        <section id="summary" class="summary" hidden>
+            <div class="place">
+                <h2 id="place"></h2>
+                <p id="date"></p>
+            </div>
+            <dl class="stats">
+                <div><dt>Temp</dt><dd id="temp"></dd></div>
+                <div><dt>Wind</dt><dd id="wind"></dd></div>
+                <div><dt>Rain chance</dt><dd id="rain"></dd></div>
+                <div id="swellStat" hidden><dt>Swell</dt><dd id="swell"></dd></div>
+            </dl>
+            <p id="written" class="written"></p>
+        </section>
+
+        <details class="favorites" id="goto">
+            <summary>Go to a place</summary>
+            <input id="gotoQuery" class="gotoSearch" type="search" placeholder="Search surf spots…" aria-label="Search surf spots" autocomplete="off">
+            <ul id="gotoList" class="favList gotoList"></ul>
+        </details>
+
+        <details class="favorites" id="favorites">
+            <summary>Favorites <span id="favCount"></span></summary>
+            <ul id="favList" class="favList"></ul>
+            <form id="favForm" class="favForm">
+                <input id="favName" type="text" maxlength="40" placeholder="Name this place (optional)" aria-label="Name for the place you save">
+                <button id="favSave" type="submit" disabled>Save current place</button>
+            </form>
+        </details>
+
+        <div class="tabs" role="tablist" aria-label="Map layer">
+            <button role="tab" data-layer="wind" aria-selected="true">Wind</button>
+            <button role="tab" data-layer="wave" aria-selected="false">Wave Height</button>
+            <button role="tab" data-layer="swell" aria-selected="false">Swell</button>
+            <button role="tab" data-layer="rain" aria-selected="false">Rain</button>
+        </div>
+
+        <div class="mapWrap">
+            <div id="map"></div>
+            <canvas id="overlay"></canvas>
+            <div class="legend" id="legend"></div>
+            <button class="locate" id="locate" type="button">My location</button>
+        </div>
+
+        <div id="days" class="days" role="group" aria-label="Forecast day"></div>
+    </main>
+
+    <footer>
+    Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>, licensed CC BY 4.0.
+    Wave data combines NOAA NCEP GFS Wave, ECMWF WAM, DWD EWAM and GWAM, and Météo-France MFWAM
+    (generated using E.U. Copernicus Marine Service information).
+    See the <a href="https://open-meteo.com/en/licence">Open-Meteo licence page</a> for details.
+    </footer>
+
+    <script src="js/spots.js"></script>
+    <script src="js/land.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>
